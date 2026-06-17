@@ -1,0 +1,18 @@
+---
+// Bulletproof static redirection to /home
+---
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="refresh" content="0; url=/home" />
+    <title>Redirecting...</title>
+  </head>
+  <body>
+    <script is:inline>
+      window.location.href = "/home";
+    </script>
+    <p class="text-slate-400 text-center mt-10">
+      Redirecting to <a href="/home" class="text-primary underline">/home</a>...
+    </p>
+  </body>
+</html>

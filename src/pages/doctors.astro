@@ -1,0 +1,187 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { Calendar, Clock, Award, CheckCircle } from 'lucide-react';
+
+const title = "Specialist Doctor Profiles | Vyasini Multi Specialty Hospital";
+const description = "Meet our medical specialists at Vyasini Hospital. View qualifications, consultation times, and book appointment slots with Dr. V. Rajesh and Dr. S. Kausalya.";
+
+const doctorsList = [
+  {
+    name: "Dr. V. Rajesh, MD",
+    role: "Chief General Physician",
+    qualification: "MD (General Medicine) - Madras Medical College",
+    experience: "12+ Years of Clinical Experience",
+    specialization: "Chronic Disease Management, Diabetes, Hypertension Care, and Geriatric Wellness.",
+    timings: "9:00 AM - 1:00 PM | 4:00 PM - 8:00 PM",
+    image: "/images/doctor-male-1.png",
+    active: true
+  },
+  {
+    name: "Dr. S. Kausalya, DGO",
+    role: "Senior Obstetrics & Gynaecologist",
+    qualification: "DGO (Obstetrics & Gynaecology) - Stanley Medical College",
+    experience: "9+ Years of Clinical Experience",
+    specialization: "Prenatal Consultations, Natural Painless Deliveries, High-risk Pregnancy Care, & Gynac Diagnostics.",
+    timings: "10:00 AM - 2:00 PM | 5:00 PM - 8:00 PM",
+    image: "/images/doctor-female-1.png",
+    active: true
+  }
+];
+
+const placeholdersList = [
+  {
+    name: "General Surgeon (Panel Joining)",
+    role: "Department of General Surgery",
+    qualification: "MS (General Surgery)",
+    experience: "Joining July 2026",
+    specialization: "Laparoscopic operations, appendectomy, gallbladder treatments, and acute trauma surgeries.",
+    timings: "Timings to be updated soon",
+    active: false
+  },
+  {
+    name: "Consultant Paediatrician (Panel Joining)",
+    role: "Department of Paediatrics",
+    qualification: "MD / DCH (Paediatrics)",
+    experience: "Joining August 2026",
+    specialization: "Neonatal intensive care, growth monitoring, adolescent wellness, and children vaccinations.",
+    timings: "Timings to be updated soon",
+    active: false
+  }
+];
+---
+
+<Layout title={title} description={description}>
+  <!-- HERO BANNER -->
+  <section class="relative pt-32 pb-20 overflow-hidden bg-gradient-to-b from-[#0F172A] to-[#131E35]">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-20"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Our Medical Specialists</h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto font-light">
+        Consult with experienced clinical professionals committed to your quick and complete recovery.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMBS -->
+  <Breadcrumb currentPage="Doctors" />
+
+  <!-- DOCTORS PANEL SECTION -->
+  <section class="py-16 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="space-y-12">
+        
+        <!-- Active Doctors Grid -->
+        <div>
+          <h2 class="text-2xl font-bold text-white mb-8 border-l-4 border-primary pl-3">Consulting Medical Panel</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {doctorsList.map((doc, idx) => (
+              <div 
+                data-aos="fade-up" 
+                data-aos-delay={idx * 100}
+                class="glass-card rounded-3xl overflow-hidden flex flex-col md:flex-row group border border-white/5"
+              >
+                <!-- Image side -->
+                <div class="w-full md:w-2/5 aspect-[4/5] md:aspect-auto overflow-hidden relative bg-slate-950">
+                  <img 
+                    src={doc.image} 
+                    alt={doc.name} 
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-darkbg via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-darkbg/40"></div>
+                </div>
+
+                <!-- Details side -->
+                <div class="p-8 md:w-3/5 flex flex-col justify-between space-y-6">
+                  <div>
+                    <span class="inline-block px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider text-primary bg-primary/10 uppercase mb-3">
+                      {doc.role}
+                    </span>
+                    <h3 class="text-2xl font-bold text-white mb-1">{doc.name}</h3>
+                    
+                    <div class="space-y-3 mt-4">
+                      <div class="flex items-start gap-2.5 text-slate-300 text-xs sm:text-sm font-light">
+                        <Award class="h-4.5 w-4.5 text-primary shrink-0 mt-0.5" />
+                        <span>{doc.qualification}</span>
+                      </div>
+                      <div class="flex items-start gap-2.5 text-slate-300 text-xs sm:text-sm font-light">
+                        <CheckCircle class="h-4.5 w-4.5 text-primary shrink-0 mt-0.5" />
+                        <span>{doc.experience}</span>
+                      </div>
+                    </div>
+
+                    <p class="text-slate-400 text-xs sm:text-sm leading-relaxed font-light mt-4">
+                      {doc.specialization}
+                    </p>
+                  </div>
+
+                  <!-- Timing and Book CTA -->
+                  <div class="pt-4 border-t border-white/5 space-y-4">
+                    <div class="flex items-center gap-2 text-slate-300 text-xs font-semibold bg-slate-800/40 p-3 rounded-xl border border-white/5">
+                      <Clock class="h-4 w-4 text-primary shrink-0" />
+                      <span>{doc.timings}</span>
+                    </div>
+
+                    <a 
+                      href="/appointment" 
+                      class="w-full text-center block py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold text-xs sm:text-sm rounded-xl shadow-lg hover:shadow-primary/20 hover:scale-[1.01] transition-all"
+                    >
+                      Book Appointment
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Future Doctors Placeholders -->
+        <div class="pt-12">
+          <h2 class="text-2xl font-bold text-white mb-8 border-l-4 border-secondary pl-3">Upcoming Specialists</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {placeholdersList.map((doc, idx) => (
+              <div 
+                data-aos="fade-up" 
+                data-aos-delay={idx * 100}
+                class="glass-card rounded-3xl p-8 border border-white/5 border-dashed relative overflow-hidden flex flex-col justify-between min-h-[300px]"
+              >
+                <!-- Glowing effect -->
+                <div class="absolute -right-16 -top-16 w-32 h-32 bg-secondary/5 blur-xl rounded-full"></div>
+
+                <div>
+                  <span class="inline-block px-3 py-1 rounded-full text-[10px] font-semibold tracking-wider text-secondary bg-secondary/10 uppercase mb-3">
+                    {doc.role}
+                  </span>
+                  <h3 class="text-xl font-bold text-slate-300 mb-1">{doc.name}</h3>
+                  
+                  <div class="space-y-2.5 mt-4">
+                    <div class="flex items-center gap-2 text-slate-400 text-xs sm:text-sm font-light">
+                      <Award class="h-4 w-4 text-secondary shrink-0" />
+                      <span>{doc.qualification}</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-slate-400 text-xs sm:text-sm font-light">
+                      <Calendar class="h-4 w-4 text-secondary shrink-0" />
+                      <span>{doc.experience}</span>
+                    </div>
+                  </div>
+
+                  <p class="text-slate-400 text-xs sm:text-sm leading-relaxed font-light mt-4">
+                    {doc.specialization}
+                  </p>
+                </div>
+
+                <div class="pt-6 border-t border-white/5 mt-6">
+                  <div class="flex items-center gap-2 text-slate-500 text-xs font-medium bg-slate-900/30 p-3 rounded-xl border border-white/5 border-dashed">
+                    <Clock class="h-4 w-4 text-slate-500 shrink-0" />
+                    <span>{doc.timings}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</Layout>

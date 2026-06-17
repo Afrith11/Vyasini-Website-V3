@@ -1,0 +1,132 @@
+---
+import Header from '../components/Header';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  keywords?: string;
+  image?: string;
+  url?: string;
+}
+
+const {
+  title = "Vyasini Multi Specialty Hospital | Advanced Healthcare, Smarter Patient Care",
+  description = "Vyasini Multi Specialty Hospital (வியாசினி சிறப்பு மருத்துவமனை) provides premium, affordable healthcare services in Sillamarathupatti, Bodinayakanur, Tamil Nadu. 24/7 emergency care and specialized medical treatments.",
+  keywords = "Best Hospital in Bodinayakanur, Hospital in Sillamarathupatti, Multispeciality Hospital in Bodinayakanur, Affordable Hospital in Theni, Healthcare Services in Theni District, Emergency Care Hospital, Family Healthcare Hospital, General Physician Bodinayakanur, Women Healthcare Hospital, Child Healthcare Hospital, Medical Services Near Me",
+  image = "/images/og-image.jpg",
+  url = "https://www.vyasinihospital.com",
+} = Astro.props;
+
+// Medical Organization Schema Markup
+const schemaJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "MedicalOrganization",
+  "@id": "https://www.vyasinihospital.com/#organization",
+  "name": "VYASINI MULTI SPECIALTY HOSPITAL",
+  "alternateName": "வியாசினி சிறப்பு மருத்துவமனை",
+  "url": "https://www.vyasinihospital.com",
+  "logo": "https://www.vyasinihospital.com/images/logo.png",
+  "image": "https://www.vyasinihospital.com/images/hospital-building.jpg",
+  "description": description,
+  "telephone": "+91-9042571234",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Pulikuthi-Bodinayakanur Road, Sillamarathupatti",
+    "addressLocality": "Bodinayakanur, Theni District",
+    "addressRegion": "Tamil Nadu",
+    "postalCode": "625528",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "10.01639",
+    "longitude": "77.34861"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "opens": "00:00",
+    "closes": "23:59"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.3",
+    "reviewCount": "21",
+    "bestRating": "5",
+    "worstRating": "1"
+  }
+});
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={url} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={image} />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={schemaJson}></script>
+  </head>
+  <body class="bg-[#0F172A] text-slate-100 font-body overflow-x-hidden min-h-screen flex flex-col">
+    <!-- Tech Grid Background -->
+    <div class="fixed inset-0 tech-grid pointer-events-none opacity-40 z-0"></div>
+    <div class="fixed top-0 left-1/4 w-[500px] h-[500px] bg-secondary/5 blur-[120px] rounded-full pointer-events-none z-0"></div>
+    <div class="fixed bottom-0 right-1/4 w-[600px] h-[600px] bg-primary/5 blur-[150px] rounded-full pointer-events-none z-0"></div>
+
+    <!-- Header Navigation -->
+    <Header client:load />
+
+    <!-- Main Content Area -->
+    <main class="flex-grow z-10 relative">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <Footer />
+
+    <!-- AOS (Animate On Scroll) script initialization -->
+    <script>
+      import AOS from 'aos';
+      import 'aos/dist/aos.css';
+
+      AOS.init({
+        duration: 800,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 80,
+      });
+    </script>
+  </body>
+</html>

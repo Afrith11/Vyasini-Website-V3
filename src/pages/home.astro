@@ -1,0 +1,563 @@
+---
+import Layout from '../layouts/Layout.astro';
+import InteractiveParticles from '../components/InteractiveParticles';
+import { 
+  Activity, 
+  Heart, 
+  Phone, 
+  Calendar, 
+  ShieldCheck, 
+  Star, 
+  ArrowRight, 
+  CheckCircle2, 
+  ArrowUpRight, 
+  Clock, 
+  Stethoscope, 
+  Sparkles,
+  ChevronDown
+} from 'lucide-react';
+
+const title = "Vyasini Multi Specialty Hospital | Advanced Healthcare. Smarter Patient Care.";
+const description = "Vyasini Multi Specialty Hospital in Sillamarathupatti, Bodinayakanur offers 24/7 emergency care, advanced diagnostics, general surgery, pediatrics, and maternity care. Affordable treatment under expert doctors.";
+---
+
+<Layout title={title} description={description}>
+  <!-- HERO SECTION -->
+  <section class="relative min-h-[92vh] flex items-center justify-center pt-24 overflow-hidden">
+    <!-- Animated background gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[#0F172A] via-[#0F172A] to-[#1E1B4B]/70 z-0"></div>
+    
+    <!-- Canvas Interactive Particles -->
+    <InteractiveParticles client:load />
+
+    <!-- Floating medical icons -->
+    <div class="absolute top-[20%] left-[10%] opacity-20 hover:opacity-50 transition-opacity animate-float hidden md:block">
+      <Activity class="h-12 w-12 text-primary" />
+    </div>
+    <div class="absolute bottom-[20%] left-[15%] opacity-15 hover:opacity-45 transition-opacity animate-float-slow hidden md:block">
+      <Heart class="h-10 w-10 text-secondary" />
+    </div>
+    <div class="absolute top-[30%] right-[12%] opacity-20 hover:opacity-50 transition-opacity animate-float-slow hidden md:block">
+      <Stethoscope class="h-14 w-14 text-primary" />
+    </div>
+    <div class="absolute bottom-[30%] right-[18%] opacity-15 hover:opacity-45 transition-opacity animate-float hidden md:block">
+      <Sparkles class="h-10 w-10 text-secondary" />
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-16 text-center">
+      <div data-aos="fade-up" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/60 border border-white/10 mb-6 backdrop-blur-sm">
+        <span class="flex h-2 w-2 rounded-full bg-primary animate-ping"></span>
+        <span class="text-xs font-semibold text-slate-300 tracking-wide uppercase">Healthcare Innovation 2026</span>
+      </div>
+      
+      <h1 data-aos="fade-up" data-aos-delay="100" class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight mb-6 max-w-4xl mx-auto">
+        Advanced Healthcare. <br />
+        <span class="text-gradient">Smarter Patient Care.</span>
+      </h1>
+
+      <p data-aos="fade-up" data-aos-delay="200" class="text-slate-400 text-lg sm:text-xl font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+        Combining medical expertise, modern healthcare technology, and compassionate care for better health outcomes.
+      </p>
+
+      <div data-aos="fade-up" data-aos-delay="300" class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a 
+          href="/appointment" 
+          class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-full shadow-lg shadow-primary/20 hover:shadow-primary/45 transition-all duration-300 hover:scale-105"
+        >
+          Book Appointment
+        </a>
+        <a 
+          href="tel:+919042571234" 
+          class="w-full sm:w-auto px-8 py-4 bg-slate-800/80 hover:bg-slate-700 text-white font-semibold rounded-full border border-white/10 flex items-center justify-center gap-2 hover:border-primary/50 transition-all duration-300 hover:scale-105"
+        >
+          <Phone class="h-4.5 w-4.5 text-primary" />
+          <span>Call Hospital</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTICS SECTION -->
+  <section class="relative z-20 -mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div data-aos="zoom-in" class="glass-card p-6 rounded-2xl text-center relative overflow-hidden group">
+        <div class="absolute -right-6 -bottom-6 opacity-5 group-hover:scale-110 transition-transform">
+          <Star class="h-24 w-24 text-primary" />
+        </div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-primary mb-1">4.3★</div>
+        <div class="text-xs sm:text-sm text-slate-400 font-medium tracking-wide">Google Certified Rating</div>
+      </div>
+
+      <div data-aos="zoom-in" data-aos-delay="100" class="glass-card p-6 rounded-2xl text-center relative overflow-hidden group">
+        <div class="absolute -right-6 -bottom-6 opacity-5 group-hover:scale-110 transition-transform">
+          <Activity class="h-24 w-24 text-secondary" />
+        </div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-white mb-1">21</div>
+        <div class="text-xs sm:text-sm text-slate-400 font-medium tracking-wide">Verified Patient Reviews</div>
+      </div>
+
+      <div data-aos="zoom-in" data-aos-delay="200" class="glass-card p-6 rounded-2xl text-center relative overflow-hidden group">
+        <div class="absolute -right-6 -bottom-6 opacity-5 group-hover:scale-110 transition-transform">
+          <Clock class="h-24 w-24 text-primary" />
+        </div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-primary mb-1">24/7</div>
+        <div class="text-xs sm:text-sm text-slate-400 font-medium tracking-wide">Emergency Trauma Support</div>
+      </div>
+
+      <div data-aos="zoom-in" data-aos-delay="300" class="glass-card p-6 rounded-2xl text-center relative overflow-hidden group">
+        <div class="absolute -right-6 -bottom-6 opacity-5 group-hover:scale-110 transition-transform">
+          <ShieldCheck class="h-24 w-24 text-secondary" />
+        </div>
+        <div class="text-3xl sm:text-4xl font-extrabold text-white mb-1">Affordable</div>
+        <div class="text-xs sm:text-sm text-slate-400 font-medium tracking-wide">Quality Care For Everyone</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT PREVIEW SECTION -->
+  <section class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div data-aos="fade-right" class="relative">
+          <div class="absolute -top-4 -left-4 w-40 h-40 bg-primary/10 rounded-full blur-2xl"></div>
+          <div class="rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative z-10 aspect-video lg:aspect-square">
+            <img 
+              src="/images/hospital-building.png" 
+              alt="Vyasini Multi Specialty Hospital" 
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+          </div>
+          <div class="absolute -bottom-6 -right-6 bg-slate-900 border border-white/10 p-6 rounded-2xl z-20 flex items-center gap-4 hidden sm:flex">
+            <div class="bg-primary/20 p-3 rounded-xl text-primary">
+              <Star class="h-6 w-6 fill-current" />
+            </div>
+            <div>
+              <div class="text-white font-bold">100% Committed</div>
+              <div class="text-slate-400 text-xs">To patient well-being & comfort</div>
+            </div>
+          </div>
+        </div>
+
+        <div data-aos="fade-left" class="space-y-6">
+          <div class="text-primary text-xs font-semibold tracking-widest uppercase">About Vyasini</div>
+          <h2 class="text-3xl sm:text-4xl font-bold leading-tight">
+            Caring for Your Health with Professional Integrity
+          </h2>
+          <p class="text-slate-400 leading-relaxed font-light">
+            Vyasini Multi Specialty Hospital (வியாசினி சிறப்பு மருத்துவமனை) stands as a beacon of digital-era healthcare in Sillamarathupatti, Bodinayakanur. We coordinate state-of-the-art medical practices with affordable, patient-centered policies.
+          </p>
+          <ul class="space-y-3">
+            <li class="flex items-center gap-3">
+              <CheckCircle2 class="h-5 w-5 text-primary shrink-0" />
+              <span class="text-slate-300 text-sm">Experienced medical staff and dedicated nursing care</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <CheckCircle2 class="h-5 w-5 text-primary shrink-0" />
+              <span class="text-slate-300 text-sm">Advanced clinical infrastructure and high-tech diagnostics</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <CheckCircle2 class="h-5 w-5 text-primary shrink-0" />
+              <span class="text-slate-300 text-sm">Affordable tariffs ensuring access for all local communities</span>
+            </li>
+          </ul>
+          <div class="pt-4">
+            <a 
+              href="/about" 
+              class="inline-flex items-center gap-2 px-6 py-3 bg-slate-800/80 hover:bg-slate-700 text-white font-semibold rounded-full border border-white/10 hover:border-primary/30 transition-all duration-300 group"
+            >
+              <span>Read Our Mission</span>
+              <ArrowRight class="h-4 w-4 text-primary group-hover:translate-x-1 transition-transform" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALITIES PREVIEW -->
+  <section class="py-24 bg-slate-900/40 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div data-aos="fade-right" class="space-y-4">
+          <div class="text-primary text-xs font-semibold tracking-widest uppercase">Our Expertise</div>
+          <h2 class="text-3xl sm:text-4xl font-bold">Comprehensive Specialities</h2>
+        </div>
+        <div data-aos="fade-left">
+          <a href="/specialities" class="inline-flex items-center gap-1.5 text-primary hover:text-white transition-colors text-sm font-semibold group">
+            <span>Explore All Specialities</span>
+            <ArrowUpRight class="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Paediatrics -->
+        <div data-aos="fade-up" class="glass-card p-8 rounded-2xl relative group overflow-hidden">
+          <div class="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+            <Activity class="h-6 w-6" />
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Paediatrics</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">
+            Comprehensive care and growth monitoring for infants, children, and young adolescents.
+          </p>
+          <a href="/specialities" class="text-primary hover:text-white transition-colors text-xs font-bold inline-flex items-center gap-1">
+            <span>Learn More</span>
+            <ArrowRight class="h-3 w-3" />
+          </a>
+        </div>
+
+        <!-- Obstetrics & Gynaecology -->
+        <div data-aos="fade-up" data-aos-delay="100" class="glass-card p-8 rounded-2xl relative group overflow-hidden">
+          <div class="h-12 w-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary mb-6 group-hover:bg-secondary group-hover:text-white transition-colors duration-300">
+            <Heart class="h-6 w-6" />
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Obstetrics & Gynaecology</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">
+            Specialized maternal care, prenatal monitoring, delivery care, and comprehensive women's health.
+          </p>
+          <a href="/specialities" class="text-primary hover:text-white transition-colors text-xs font-bold inline-flex items-center gap-1">
+            <span>Learn More</span>
+            <ArrowRight class="h-3 w-3" />
+          </a>
+        </div>
+
+        <!-- Emergency Medicine -->
+        <div data-aos="fade-up" data-aos-delay="200" class="glass-card p-8 rounded-2xl relative group overflow-hidden">
+          <div class="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+            <Clock class="h-6 w-6" />
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Emergency Medicine</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">
+            Round-the-clock emergency medical response and critical care handled by trained experts.
+          </p>
+          <a href="/specialities" class="text-primary hover:text-white transition-colors text-xs font-bold inline-flex items-center gap-1">
+            <span>Learn More</span>
+            <ArrowRight class="h-3 w-3" />
+          </a>
+        </div>
+
+        <!-- Orthopaedics -->
+        <div data-aos="fade-up" data-aos-delay="300" class="glass-card p-8 rounded-2xl relative group overflow-hidden">
+          <div class="h-12 w-12 rounded-xl bg-secondary/10 flex items-center justify-center text-secondary mb-6 group-hover:bg-secondary group-hover:text-white transition-colors duration-300">
+            <Stethoscope class="h-6 w-6" />
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">Orthopaedics</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-6 font-light">
+            Advanced care for bone fractures, joint replacements, ligament repairs, and muscular wellness.
+          </p>
+          <a href="/specialities" class="text-primary hover:text-white transition-colors text-xs font-bold inline-flex items-center gap-1">
+            <span>Learn More</span>
+            <ArrowRight class="h-3 w-3" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY DRIVEN HEALTHCARE -->
+  <section class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div data-aos="fade-right" class="space-y-6">
+          <div class="text-primary text-xs font-semibold tracking-widest uppercase">Digital Innovation 2026</div>
+          <h2 class="text-3xl sm:text-4xl font-bold leading-tight">
+            Smarter AI-Powered Healthcare Diagnostics
+          </h2>
+          <p class="text-slate-400 leading-relaxed font-light">
+            We are redefining how treatment is planned and executed. Our infrastructure utilizes modern diagnostic software assisting our clinical experts for high precision results.
+          </p>
+          
+          <div class="space-y-4">
+            <div class="flex gap-4 p-4 rounded-xl bg-slate-800/40 border border-white/5 hover:border-primary/20 transition-all">
+              <div class="bg-primary/10 text-primary p-3 rounded-lg shrink-0">
+                <Sparkles class="h-6 w-6" />
+              </div>
+              <div>
+                <h4 class="text-white font-semibold mb-1">AI-Assisted Diagnostics</h4>
+                <p class="text-slate-400 text-sm font-light">Machine-learning tools helping radiologists identify issues faster and with greater accuracy.</p>
+              </div>
+            </div>
+            
+            <div class="flex gap-4 p-4 rounded-xl bg-slate-800/40 border border-white/5 hover:border-secondary/20 transition-all">
+              <div class="bg-secondary/10 text-secondary p-3 rounded-lg shrink-0">
+                <ShieldCheck class="h-6 w-6" />
+              </div>
+              <div>
+                <h4 class="text-white font-semibold mb-1">Cloud Health Systems</h4>
+                <p class="text-slate-400 text-sm font-light">Secure, fast, and accessible digital patient portals keeping families linked with test results.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-aos="fade-left" class="relative">
+          <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-secondary/10 rounded-full blur-2xl"></div>
+          <div class="rounded-3xl overflow-hidden border border-white/10 shadow-2xl relative z-10">
+            <img 
+              src="/images/hospital-laboratory.png" 
+              alt="Advanced Digital Lab" 
+              class="w-full object-cover aspect-[4/3]"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCTORS PREVIEW -->
+  <section class="py-24 bg-slate-900/40 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div data-aos="fade-up" class="space-y-4 mb-16">
+        <div class="text-primary text-xs font-semibold tracking-widest uppercase">Our Doctors</div>
+        <h2 class="text-3xl sm:text-4xl font-bold">Meet Our Specialists</h2>
+        <p class="text-slate-400 max-w-xl mx-auto font-light text-sm">
+          A dedicated team of highly qualified medical professionals bringing clinical excellence to Sillamarathupatti.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+        <!-- Doctor 1 -->
+        <div data-aos="zoom-in" class="glass-card rounded-2xl overflow-hidden text-left flex flex-col sm:flex-row group">
+          <div class="w-full sm:w-2/5 aspect-[4/5] overflow-hidden relative">
+            <img 
+              src="/images/doctor-male-1.png" 
+              alt="Dr. V. Rajesh" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-darkbg/60 to-transparent"></div>
+          </div>
+          <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+            <div>
+              <div class="text-primary text-xs font-semibold uppercase tracking-wider mb-1">Chief General Physician</div>
+              <h3 class="text-xl font-bold text-white mb-1">Dr. V. Rajesh, MD</h3>
+              <div class="text-slate-400 text-xs mb-4">12+ Years Experience</div>
+              <p class="text-slate-400 text-sm leading-relaxed font-light mb-4">
+                Specialized in chronic disease treatment, hypertension, diabetes care, and lifestyle healthcare.
+              </p>
+            </div>
+            <a href="/doctors" class="inline-flex items-center justify-center py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs rounded-xl border border-white/5 transition-all text-center">
+              View Profile & Timings
+            </a>
+          </div>
+        </div>
+
+        <!-- Doctor 2 -->
+        <div data-aos="zoom-in" data-aos-delay="150" class="glass-card rounded-2xl overflow-hidden text-left flex flex-col sm:flex-row group">
+          <div class="w-full sm:w-2/5 aspect-[4/5] overflow-hidden relative">
+            <img 
+              src="/images/doctor-female-1.png" 
+              alt="Dr. S. Kausalya" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-darkbg/60 to-transparent"></div>
+          </div>
+          <div class="p-6 sm:w-3/5 flex flex-col justify-between">
+            <div>
+              <div class="text-secondary text-xs font-semibold uppercase tracking-wider mb-1">Obstetrics & Gynaecologist</div>
+              <h3 class="text-xl font-bold text-white mb-1">Dr. S. Kausalya, DGO</h3>
+              <div class="text-slate-400 text-xs mb-4">9+ Years Experience</div>
+              <p class="text-slate-400 text-sm leading-relaxed font-light mb-4">
+                Expert in maternal health, pregnancy counseling, prenatal monitoring, and complex deliveries.
+              </p>
+            </div>
+            <a href="/doctors" class="inline-flex items-center justify-center py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs rounded-xl border border-white/5 transition-all text-center">
+              View Profile & Timings
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div data-aos="fade-up">
+        <a 
+          href="/doctors" 
+          class="inline-flex items-center gap-1 px-6 py-3 bg-gradient-to-r from-primary/10 to-secondary/10 text-primary border border-primary/20 hover:border-primary/40 rounded-full font-semibold text-sm transition-all"
+        >
+          <span>See Full Medical Panel</span>
+          <ArrowRight class="h-4 w-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div data-aos="fade-up" class="text-center space-y-4 mb-16">
+        <div class="text-primary text-xs font-semibold tracking-widest uppercase">Patient Stories</div>
+        <h2 class="text-3xl sm:text-4xl font-bold">What Patients Say About Us</h2>
+        <p class="text-slate-400 max-w-xl mx-auto font-light text-sm">
+          Real reviews left on Google Maps by patients from Bodinayakanur and Sillamarathupatti.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Review 1 -->
+        <div data-aos="fade-up" class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex text-yellow-500">
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed italic font-light">
+              "Good doctor and good staff. They treated us very gently and guided us through the entire treatment process."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-xs">
+            <span class="font-semibold text-white">Ananthi M.</span>
+            <span class="text-slate-500">Google Reviewer</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div data-aos="fade-up" data-aos-delay="100" class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex text-yellow-500">
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed italic font-light">
+              "Good service and caring. The nurses check on patients regularly. Highly clean hospital in this area."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-xs">
+            <span class="font-semibold text-white">Pradeep Kumar</span>
+            <span class="text-slate-500">Google Reviewer</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div data-aos="fade-up" data-aos-delay="200" class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex text-yellow-500">
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed italic font-light">
+              "Excellent and affordable treatment. The pricing for operations and laboratory tests is very transparent and fair."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-xs">
+            <span class="font-semibold text-white">Siva Murugan</span>
+            <span class="text-slate-500">Google Reviewer</span>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div data-aos="fade-up" data-aos-delay="300" class="glass-card p-6 rounded-2xl flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex text-yellow-500">
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+              <Star class="h-4 w-4 fill-current" />
+            </div>
+            <p class="text-slate-300 text-sm leading-relaxed italic font-light">
+              "Emergency care attended during critical situations. The doctor quickly organized support and saved precious time."
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex justify-between items-center text-xs">
+            <span class="font-semibold text-white">Karthiga R.</span>
+            <span class="text-slate-500">Google Reviewer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="py-24 bg-slate-900/40 relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div data-aos="fade-up" class="text-center space-y-4 mb-16">
+        <div class="text-primary text-xs font-semibold tracking-widest uppercase">FAQ</div>
+        <h2 class="text-3xl sm:text-4xl font-bold">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4">
+        <!-- FAQ 1 -->
+        <details data-aos="fade-up" class="group border border-white/5 rounded-2xl bg-slate-900/30 overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between p-6 text-white cursor-pointer select-none">
+            <span class="font-semibold text-sm sm:text-base">What are the hospital working hours?</span>
+            <span class="shrink-0 transition-transform duration-300 group-open:-rotate-180">
+              <ChevronDown class="h-5 w-5 text-primary" />
+            </span>
+          </summary>
+          <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed font-light">
+            Our outpatient department (OPD) is active from 9:00 AM to 8:00 PM, Monday through Sunday. However, emergency care services, emergency operations, and patient casualty rooms are fully operational 24/7.
+          </div>
+        </details>
+
+        <!-- FAQ 2 -->
+        <details data-aos="fade-up" data-aos-delay="50" class="group border border-white/5 rounded-2xl bg-slate-900/30 overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between p-6 text-white cursor-pointer select-none">
+            <span class="font-semibold text-sm sm:text-base">Is parking facility available at the hospital?</span>
+            <span class="shrink-0 transition-transform duration-300 group-open:-rotate-180">
+              <ChevronDown class="h-5 w-5 text-primary" />
+            </span>
+          </summary>
+          <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed font-light">
+            Yes, Vyasini Multi Specialty Hospital provides dedicated parking zones for cars and two-wheelers inside the campus. Ample parking room is maintained clear for ambulances and emergency logistics.
+          </div>
+        </details>
+
+        <!-- FAQ 3 -->
+        <details data-aos="fade-up" data-aos-delay="100" class="group border border-white/5 rounded-2xl bg-slate-900/30 overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between p-6 text-white cursor-pointer select-none">
+            <span class="font-semibold text-sm sm:text-base">Do I need a prior appointment for emergency care?</span>
+            <span class="shrink-0 transition-transform duration-300 group-open:-rotate-180">
+              <ChevronDown class="h-5 w-5 text-primary" />
+            </span>
+          </summary>
+          <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed font-light">
+            No, emergency and critical cases are taken up immediately without any prior appointment or formalities. Our emergency response team will handle everything from arrival to treatment.
+          </div>
+        </details>
+
+        <!-- FAQ 4 -->
+        <details data-aos="fade-up" data-aos-delay="150" class="group border border-white/5 rounded-2xl bg-slate-900/30 overflow-hidden [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between p-6 text-white cursor-pointer select-none">
+            <span class="font-semibold text-sm sm:text-base">How can I book an appointment online?</span>
+            <span class="shrink-0 transition-transform duration-300 group-open:-rotate-180">
+              <ChevronDown class="h-5 w-5 text-primary" />
+            </span>
+          </summary>
+          <div class="px-6 pb-6 text-slate-400 text-sm leading-relaxed font-light">
+            You can visit our dedicated <a href="/appointment" class="text-primary hover:underline">Appointment Page</a>, fill out your details, and submit directly to our reception desks via WhatsApp or Email instantly.
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPOINTMENT CTA -->
+  <section class="py-20 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div data-aos="zoom-in" class="bg-gradient-to-r from-primary/10 to-secondary/15 rounded-3xl border border-primary/20 p-8 sm:p-12 relative overflow-hidden text-center z-10">
+        <div class="absolute -top-32 -left-32 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-32 -right-32 w-64 h-64 bg-secondary/15 rounded-full blur-3xl"></div>
+        
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4">
+          Experience High-Quality Healthcare Services
+        </h2>
+        <p class="text-slate-300 max-w-xl mx-auto mb-8 font-light text-sm sm:text-base leading-relaxed">
+          Book your consultation slot with our leading specialists today. Convenient submission via WhatsApp or Email.
+        </p>
+        <a 
+          href="/appointment" 
+          class="inline-block px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-full shadow-lg shadow-primary/25 hover:shadow-primary/45 transition-all duration-300 hover:scale-105"
+        >
+          Book Your Appointment Now
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

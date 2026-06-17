@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import GalleryGrid from '../components/GalleryGrid';
+
+const title = "Hospital Gallery & Clinical Media | Vyasini Multi Specialty Hospital";
+const description = "View images of our hospital building, consulting chambers, laboratories, and patient care departments at Vyasini Multi Specialty Hospital.";
+---
+
+<Layout title={title} description={description}>
+  <!-- HERO BANNER -->
+  <section class="relative pt-32 pb-20 overflow-hidden bg-gradient-to-b from-[#0F172A] to-[#131E35]">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-20"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Hospital Gallery</h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto font-light">
+        A visual overview of our modern medical infrastructure, medical equipment, and care units.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMBS -->
+  <Breadcrumb currentPage="Gallery" />
+
+  <!-- INTERACTIVE GALLERY -->
+  <section class="py-16 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <GalleryGrid client:load />
+    </div>
+  </section>
+</Layout>

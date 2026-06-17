@@ -1,0 +1,46 @@
+---
+import { ChevronRight, Home } from 'lucide-react';
+
+interface Props {
+  currentPage: string;
+  parentPage?: {
+    name: string;
+    href: string;
+  };
+}
+
+const { currentPage, parentPage } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="relative z-10 py-6 mb-8 border-b border-white/5 bg-slate-900/10 backdrop-blur-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex items-center space-x-2 text-xs sm:text-sm font-medium text-slate-400">
+      <li class="flex items-center">
+        <a href="/home" class="flex items-center hover:text-primary transition-colors gap-1.5 text-slate-300">
+          <Home class="h-3.5 w-3.5" />
+          <span>Home</span>
+        </a>
+      </li>
+      
+      {parentPage && (
+        <>
+          <li class="flex items-center text-slate-600">
+            <ChevronRight class="h-4 w-4" />
+          </li>
+          <li class="flex items-center">
+            <a href={parentPage.href} class="hover:text-primary transition-colors text-slate-300">
+              {parentPage.name}
+            </a>
+          </li>
+        </>
+      )}
+
+      <li class="flex items-center text-slate-600">
+        <ChevronRight class="h-4 w-4" />
+      </li>
+      <li class="flex items-center text-primary font-semibold text-gradient" aria-current="page">
+        {currentPage}
+      </li>
+    </ol>
+  </div>
+</nav>

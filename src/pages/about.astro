@@ -1,0 +1,243 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { 
+  Compass, 
+  Eye, 
+  ShieldCheck, 
+  Heart, 
+  Sparkles, 
+  UserCheck, 
+  Award, 
+  Activity,
+  ChevronRight
+} from 'lucide-react';
+
+const title = "About Vyasini Hospital | Mission, Vision & Healthcare Values";
+const description = "Discover the history, core medical values, mission, and vision of Vyasini Multi Specialty Hospital in Sillamarathupatti. Learn why patients trust us for healthcare.";
+---
+
+<Layout title={title} description={description}>
+  <!-- HERO BANNER -->
+  <section class="relative pt-32 pb-20 overflow-hidden bg-gradient-to-b from-[#0F172A] to-[#131E35]">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-20"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">About Our Hospital</h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto font-light">
+        Providing modern, compassionate, and affordable healthcare for Sillamarathupatti and Bodinayakanur.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMBS -->
+  <Breadcrumb currentPage="About" />
+
+  <!-- INTRODUCTION & HISTORY -->
+  <section class="py-16 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div data-aos="fade-right" class="space-y-6">
+          <div class="text-primary text-xs font-semibold uppercase tracking-widest">Introduction</div>
+          <h2 class="text-3xl font-extrabold text-white">Vyasini Multi Specialty Hospital</h2>
+          <p class="text-slate-400 font-light leading-relaxed">
+            Founded with a vision to deliver top-class medical services at the grassroots level, Vyasini Multi Specialty Hospital (வியாசினி சிறப்பு மருத்துவமனை) bridges the gap between modern technology and affordable family care. 
+          </p>
+          <p class="text-slate-400 font-light leading-relaxed">
+            Located on the Pulikuthi-Bodinayakanur Road in Sillamarathupatti, our clinical campus features state-of-the-art emergency rooms, labor theaters, advanced diagnostic machinery, and comfortable wards designed with patient safety and relaxation in mind.
+          </p>
+          <div class="p-6 rounded-2xl bg-gradient-to-r from-primary/10 to-secondary/10 border border-primary/20 flex gap-4 items-center">
+            <Award class="h-10 w-10 text-primary shrink-0" />
+            <span class="text-slate-200 text-sm font-medium">
+              Rated 4.3 Stars on Google Reviews, validating our dedication to patients' fast recovery.
+            </span>
+          </div>
+        </div>
+
+        <div data-aos="fade-left" class="relative">
+          <div class="rounded-3xl overflow-hidden border border-white/5 shadow-2xl relative">
+            <img 
+              src="/images/hospital-building.png" 
+              alt="Vyasini Hospital Lobby" 
+              class="w-full object-cover aspect-[4/3] hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION & VISION -->
+  <section class="py-20 bg-slate-900/40 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <!-- Mission -->
+        <div data-aos="fade-up" class="glass-card p-10 rounded-3xl relative overflow-hidden group">
+          <div class="absolute -right-8 -bottom-8 opacity-5 text-primary group-hover:scale-110 transition-transform">
+            <Compass class="h-32 w-32" />
+          </div>
+          <div class="h-12 w-12 rounded-xl bg-primary/15 flex items-center justify-center text-primary mb-6">
+            <Compass class="h-6 w-6" />
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-4">Our Mission</h3>
+          <p class="text-slate-400 leading-relaxed font-light text-sm">
+            To provide comprehensive, state-of-the-art medical treatments at affordable costs, maintaining high standards of clinical integrity, professional ethics, and patient safety for every section of our community.
+          </p>
+        </div>
+
+        <!-- Vision -->
+        <div data-aos="fade-up" data-aos-delay="100" class="glass-card p-10 rounded-3xl relative overflow-hidden group">
+          <div class="absolute -right-8 -bottom-8 opacity-5 text-secondary group-hover:scale-110 transition-transform">
+            <Eye class="h-32 w-32" />
+          </div>
+          <div class="h-12 w-12 rounded-xl bg-secondary/15 flex items-center justify-center text-secondary mb-6">
+            <Eye class="h-6 w-6" />
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-4">Our Vision</h3>
+          <p class="text-slate-400 leading-relaxed font-light text-sm">
+            To be recognized as a premier, highly trusted digital healthcare institution in the Theni region, incorporating modern clinical advancements and medical Artificial Intelligence algorithms to elevate recovery rates.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE VALUES -->
+  <section class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div data-aos="fade-up" class="text-center space-y-4 mb-16">
+        <div class="text-primary text-xs font-semibold uppercase tracking-widest">Principles</div>
+        <h2 class="text-3xl font-extrabold text-white">Our Core Values</h2>
+        <p class="text-slate-400 max-w-md mx-auto text-sm font-light">
+          The bedrock rules that drive our daily clinical decisions and staff operations.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div data-aos="fade-up" class="glass-card p-8 rounded-2xl">
+          <div class="h-10 w-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+            <Heart class="h-5 w-5" />
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Compassionate Care</h3>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed font-light">
+            We treat every patient like family, offering gentle guidance and high-care support at every clinical touchpoint.
+          </p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="100" class="glass-card p-8 rounded-2xl">
+          <div class="h-10 w-10 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mb-6">
+            <ShieldCheck class="h-5 w-5" />
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Clinical Integrity</h3>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed font-light">
+            Complete transparency in medical procedures, laboratory diagnostics, and billing methods with zero hidden fees.
+          </p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="200" class="glass-card p-8 rounded-2xl">
+          <div class="h-10 w-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+            <Sparkles class="h-5 w-5" />
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Healthcare Innovation</h3>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed font-light">
+            Constantly adopting modern equipment, digital monitoring panels, and technology integrations for faster recovery.
+          </p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="300" class="glass-card p-8 rounded-2xl">
+          <div class="h-10 w-10 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mb-6">
+            <UserCheck class="h-5 w-5" />
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Patient Commitment</h3>
+          <p class="text-slate-400 text-xs sm:text-sm leading-relaxed font-light">
+            Putting patient health goals, physical comfort, and mental peace above everything else during clinical operations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY HEALTHCARE SERVICES -->
+  <section class="py-20 bg-slate-900/40 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div data-aos="fade-right" class="relative order-last lg:order-first">
+          <div class="rounded-3xl overflow-hidden border border-white/5 shadow-2xl relative">
+            <img 
+              src="/images/hospital-laboratory.png" 
+              alt="Community Medical Camp" 
+              class="w-full object-cover aspect-[4/3]"
+            />
+          </div>
+        </div>
+
+        <div data-aos="fade-left" class="space-y-6">
+          <div class="text-primary text-xs font-semibold uppercase tracking-widest">Social Support</div>
+          <h2 class="text-3xl font-extrabold text-white">Community Healthcare Services</h2>
+          <p class="text-slate-400 font-light leading-relaxed">
+            Our responsibility doesn't end inside the hospital boundaries. Vyasini regularly organizes wellness camps and health education seminars to build a healthy society:
+          </p>
+          
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <ChevronRight class="h-5 w-5 text-primary shrink-0 mt-0.5" />
+              <div>
+                <h4 class="text-white font-semibold text-sm">Free Rural Diagnostics Camps</h4>
+                <p class="text-slate-400 text-xs font-light">Organizing periodic screening for diabetes, hypertension, and vision problems in surrounding villages.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <ChevronRight class="h-5 w-5 text-primary shrink-0 mt-0.5" />
+              <div>
+                <h4 class="text-white font-semibold text-sm">Maternal Health Programs</h4>
+                <p class="text-slate-400 text-xs font-light">Providing education and diet guidelines for expecting mothers to ensure zero-risk deliveries.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <ChevronRight class="h-5 w-5 text-primary shrink-0 mt-0.5" />
+              <div>
+                <h4 class="text-white font-semibold text-sm">First-Aid & Emergency Training</h4>
+                <p class="text-slate-400 text-xs font-light">Teaching local youngsters and drivers crucial life-saving strategies for critical situations.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGY & INNOVATION APPROACH -->
+  <section class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div data-aos="fade-up" class="max-w-2xl mx-auto space-y-4 mb-16">
+        <div class="text-primary text-xs font-semibold uppercase tracking-widest">Future Focus</div>
+        <h2 class="text-3xl font-extrabold text-white">Technology-Driven Care</h2>
+        <p class="text-slate-400 text-sm font-light leading-relaxed">
+          How we leverage modern digital technology to upgrade traditional clinical diagnostics.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div data-aos="fade-up" class="glass-card p-8 rounded-2xl border-t-2 border-t-primary">
+          <h3 class="text-lg font-bold text-white mb-3">Unified Patient Database</h3>
+          <p class="text-slate-400 text-sm font-light leading-relaxed">
+            Say goodbye to lost paper files. Our secure database enables instant file retrieval for tracking histories.
+          </p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="100" class="glass-card p-8 rounded-2xl border-t-2 border-t-secondary">
+          <h3 class="text-lg font-bold text-white mb-3">Digital Prescription Systems</h3>
+          <p class="text-slate-400 text-sm font-light leading-relaxed">
+            Eliminating handwriting errors. Prescriptions are logged digitally and shared with the pharmacy for safety.
+          </p>
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="200" class="glass-card p-8 rounded-2xl border-t-2 border-t-primary">
+          <h3 class="text-lg font-bold text-white mb-3">Telehealth Assistance</h3>
+          <p class="text-slate-400 text-sm font-light leading-relaxed">
+            Providing remote follow-up slots for elderly patients who cannot travel regularly for vitals checks.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

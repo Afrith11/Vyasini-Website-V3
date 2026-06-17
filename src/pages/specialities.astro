@@ -1,0 +1,164 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { 
+  Stethoscope, 
+  Activity, 
+  Baby, 
+  Heart, 
+  Accessibility, 
+  ShieldAlert, 
+  Users,
+  FlameKindling,
+  ArrowRight,
+  TrendingUp
+} from 'lucide-react';
+
+const title = "Medical Specialities & Clinical Departments | Vyasini Hospital";
+const description = "Explore our 8 specialized medical departments at Vyasini Multi Specialty Hospital. Offering general medicine, pediatric care, orthopedics, emergency care, and gynaecology.";
+
+const specialitiesList = [
+  {
+    name: "General Medicine",
+    icon: Stethoscope,
+    description: "Primary healthcare, diagnostics, and management of chronic diseases like hypertension, asthma, and viral fever.",
+    color: "from-primary/20 to-primary/5",
+    glow: "group-hover:border-primary/40 group-hover:shadow-primary/10"
+  },
+  {
+    name: "General Surgery",
+    icon: Activity,
+    description: "Minimally invasive operations, appendix removals, hernia repairs, and advanced wound management systems.",
+    color: "from-secondary/20 to-secondary/5",
+    glow: "group-hover:border-secondary/40 group-hover:shadow-secondary/10"
+  },
+  {
+    name: "Obstetrics & Gynaecology",
+    icon: Heart,
+    description: "Maternity care, safe deliveries, prenatal counselings, infertility evaluations, and overall reproductive diagnostics.",
+    color: "from-primary/20 to-primary/5",
+    glow: "group-hover:border-primary/40 group-hover:shadow-primary/10"
+  },
+  {
+    name: "Paediatrics",
+    icon: Baby,
+    description: "Dedicated childcare from birth to adolescence, immunization charts, nutrition guides, and growth tracking panels.",
+    color: "from-secondary/20 to-secondary/5",
+    glow: "group-hover:border-secondary/40 group-hover:shadow-secondary/10"
+  },
+  {
+    name: "Orthopaedics",
+    icon: Accessibility,
+    description: "Treatment for joint problems, bone fractures, spinal disorders, arthritis care, and rehabilitative physiotherapy.",
+    color: "from-primary/20 to-primary/5",
+    glow: "group-hover:border-primary/40 group-hover:shadow-primary/10"
+  },
+  {
+    name: "Diabetes Care",
+    icon: TrendingUp,
+    description: "Intensive glucose monitoring, customized diet charts, insulin management plans, and diabetic neuropathy care.",
+    color: "from-secondary/20 to-secondary/5",
+    glow: "group-hover:border-secondary/40 group-hover:shadow-secondary/10"
+  },
+  {
+    name: "Emergency Medicine",
+    icon: ShieldAlert,
+    description: "24/7 trauma care, accident management, cardiac emergencies, and critical care units staffed around the clock.",
+    color: "from-primary/20 to-primary/5",
+    glow: "group-hover:border-primary/40 group-hover:shadow-primary/10"
+  },
+  {
+    name: "Family Healthcare",
+    icon: Users,
+    description: "Ongoing wellness checks for all family members, vaccine schedules, health screening, and lifestyle management.",
+    color: "from-secondary/20 to-secondary/5",
+    glow: "group-hover:border-secondary/40 group-hover:shadow-secondary/10"
+  }
+];
+---
+
+<Layout title={title} description={description}>
+  <!-- HERO BANNER -->
+  <section class="relative pt-32 pb-20 overflow-hidden bg-gradient-to-b from-[#0F172A] to-[#131E35]">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-20"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Our Medical Specialities</h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto font-light">
+        High-precision medical treatment across multiple medical departments under experienced doctors.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMBS -->
+  <Breadcrumb currentPage="Specialities" />
+
+  <!-- SPECIALITIES GRID -->
+  <section class="py-16 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        {specialitiesList.map((spec, index) => {
+          const IconComponent = spec.icon;
+          return (
+            <div 
+              data-aos="fade-up" 
+              data-aos-delay={index * 50} 
+              class={`group glass-card p-8 rounded-2xl flex flex-col justify-between transition-all duration-300 ${spec.glow} hover:-translate-y-1 relative`}
+            >
+              <div>
+                <!-- Glowing corner detail -->
+                <div class="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-white/5 to-transparent rounded-tr-2xl pointer-events-none"></div>
+
+                <!-- Icon Container -->
+                <div class="h-12 w-12 rounded-xl bg-slate-800/80 border border-white/5 flex items-center justify-center text-primary group-hover:text-white group-hover:bg-gradient-to-r group-hover:from-primary group-hover:to-secondary transition-all duration-300 mb-6">
+                  <IconComponent class="h-5 w-5" />
+                </div>
+
+                <h3 class="text-xl font-bold text-white mb-3 tracking-wide">{spec.name}</h3>
+                
+                <p class="text-slate-400 text-sm leading-relaxed font-light mb-6">
+                  {spec.description}
+                </p>
+              </div>
+
+              <div>
+                <a 
+                  href="/appointment" 
+                  class="text-primary hover:text-white transition-colors text-xs font-bold inline-flex items-center gap-1.5 group/link"
+                >
+                  <span>Book Consultation</span>
+                  <ArrowRight class="h-3.5 w-3.5 group-hover/link:translate-x-1 transition-transform" />
+                </a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL SECTION - COMPREHENSIVE OUTPATIENT CARE -->
+  <section class="py-20 bg-slate-900/40 relative">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div data-aos="zoom-in" class="bg-gradient-to-r from-primary/10 to-secondary/15 rounded-3xl border border-primary/20 p-8 sm:p-12 relative overflow-hidden text-center z-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">Need Dedicated Specialized Treatment?</h2>
+        <p class="text-slate-300 max-w-xl mx-auto mb-8 font-light text-sm sm:text-base leading-relaxed">
+          Contact our clinical coordinator desks. We will help you align with the correct specialist and prepare for your hospital visit.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+          <a 
+            href="/appointment" 
+            class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-full shadow-lg transition-transform hover:scale-105 text-sm"
+          >
+            Schedule Appointment
+          </a>
+          <a 
+            href="/contact" 
+            class="w-full sm:w-auto px-8 py-3.5 bg-slate-800 text-white font-semibold rounded-full border border-white/5 hover:border-primary/30 transition-transform hover:scale-105 text-sm"
+          >
+            Contact Help Desk
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

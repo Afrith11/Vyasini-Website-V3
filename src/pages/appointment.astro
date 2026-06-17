@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import AppointmentForm from '../components/AppointmentForm';
+
+const title = "Book Appointment Online | Vyasini Multi Specialty Hospital";
+const description = "Schedule your appointment with general physicians, surgeons, gynaecologists, and pediatricians online at Vyasini Multi Specialty Hospital.";
+---
+
+<Layout title={title} description={description}>
+  <!-- HERO BANNER -->
+  <section class="relative pt-32 pb-20 overflow-hidden bg-gradient-to-b from-[#0F172A] to-[#131E35]">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-20"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Book an Appointment</h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto font-light">
+        Fill out the consultation sheet below to schedule your visit. Instant submission via WhatsApp or Email.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMBS -->
+  <Breadcrumb currentPage="Appointment" />
+
+  <!-- APPOINTMENT FORM -->
+  <section class="py-12 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <AppointmentForm client:load />
+    </div>
+  </section>
+</Layout>

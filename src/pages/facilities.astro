@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { 
+  ShieldAlert, 
+  UserCheck, 
+  Microscope, 
+  CheckSquare, 
+  Coffee, 
+  Heart, 
+  Activity, 
+  Leaf 
+} from 'lucide-react';
+
+const title = "Hospital Facilities & Clinical Equipment | Vyasini Hospital";
+const description = "Explore our modern clinical facilities at Vyasini Multi Specialty Hospital. 24/7 Pharmacy, Emergency, Diagnostic Lab, Patient Lounges, and Maternal wards.";
+
+const facilitiesList = [
+  {
+    name: "Emergency Services",
+    icon: ShieldAlert,
+    description: "Equipped with advanced trauma tools, oxygen support, and monitored beds, managed 24/7 by trained medical staff.",
+    image: "/images/hospital-building.png"
+  },
+  {
+    name: "Consultation Rooms",
+    icon: UserCheck,
+    description: "Sleek, private rooms where patients discuss their health conditions comfortably with specialists.",
+    image: "/images/doctor-male-1.png"
+  },
+  {
+    name: "Laboratory",
+    icon: Microscope,
+    description: "Futuristic diagnostic lab equipped with automatic analyzers for fast, precise biochemistry & hematology testing.",
+    image: "/images/hospital-laboratory.png"
+  },
+  {
+    name: "Pharmacy",
+    icon: CheckSquare,
+    description: "Fully stocked 24/7 in-house pharmacy offering genuine medicines, vaccines, and clinical supplies.",
+    image: "/images/hospital-laboratory.png"
+  },
+  {
+    name: "Patient Lounge",
+    icon: Coffee,
+    description: "Air-conditioned waiting lounges with comfortable seating, hydration centers, and quiet environments.",
+    image: "/images/hospital-building.png"
+  },
+  {
+    name: "Maternal Care",
+    icon: Heart,
+    description: "Dedicated labor rooms, postnatal recovery chambers, and neonate incubators ensuring total safety for mother & child.",
+    image: "/images/doctor-female-1.png"
+  },
+  {
+    name: "Modern Equipment",
+    icon: Activity,
+    description: "Equipped with computerized ECGs, digital X-rays, ultrasound machines, and high-frequency surgical cauteries.",
+    image: "/images/hospital-laboratory.png"
+  },
+  {
+    name: "Clean Environment",
+    icon: Leaf,
+    description: "Strict hygiene and sanitation protocols. HEPA-filtered ventilation and sterile surroundings are maintained.",
+    image: "/images/hospital-building.png"
+  }
+];
+---
+
+<Layout title={title} description={description}>
+  <!-- HERO BANNER -->
+  <section class="relative pt-32 pb-20 overflow-hidden bg-gradient-to-b from-[#0F172A] to-[#131E35]">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-20"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Our Facilities</h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto font-light">
+        A clinical environment built on hygiene, security, and advanced medical engineering.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMBS -->
+  <Breadcrumb currentPage="Facilities" />
+
+  <!-- FACILITIES SECTION -->
+  <section class="py-16 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        {facilitiesList.map((fac, idx) => {
+          const IconComponent = fac.icon;
+          return (
+            <div 
+              data-aos="fade-up" 
+              data-aos-delay={idx * 50}
+              class="group glass-card rounded-2xl overflow-hidden flex flex-col justify-between border border-white/5 hover:-translate-y-1 transition-all duration-300"
+            >
+              <div>
+                <!-- Image Container with Zoom hover -->
+                <div class="aspect-video w-full overflow-hidden relative bg-slate-900 border-b border-white/5">
+                  <img 
+                    src={fac.image} 
+                    alt={fac.name} 
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-darkbg/50 to-transparent"></div>
+                  
+                  <!-- Floating Icon badge -->
+                  <div class="absolute bottom-3 left-3 h-9 w-9 bg-slate-900/90 border border-white/10 rounded-lg flex items-center justify-center text-primary backdrop-blur-sm">
+                    <IconComponent class="h-4.5 w-4.5" />
+                  </div>
+                </div>
+
+                <div class="p-6">
+                  <h3 class="text-lg font-bold text-white mb-2 tracking-wide group-hover:text-primary transition-colors">
+                    {fac.name}
+                  </h3>
+                  <p class="text-slate-400 text-xs sm:text-sm leading-relaxed font-light">
+                    {fac.description}
+                  </p>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</Layout>

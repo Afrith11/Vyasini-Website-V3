@@ -1,0 +1,31 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import BlogGrid from '../../components/BlogGrid';
+
+const title = "Health Blog & Preventative Wellness Guides | Vyasini Hospital";
+const description = "Access clean medical advice, nutritional guidelines, child immunization guides, and emergency response tips written by doctors at Vyasini Hospital.";
+---
+
+<Layout title={title} description={description}>
+  <!-- HERO BANNER -->
+  <section class="relative pt-32 pb-20 overflow-hidden bg-gradient-to-b from-[#0F172A] to-[#131E35]">
+    <div class="absolute inset-0 tech-grid pointer-events-none opacity-20"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-4">Health Blog</h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto font-light">
+        Preventative medicine guides, child wellness advice, and treatment tips from our consulting doctors.
+      </p>
+    </div>
+  </section>
+
+  <!-- BREADCRUMBS -->
+  <Breadcrumb currentPage="Blog" />
+
+  <!-- BLOG COMPONENT -->
+  <section class="py-16 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <BlogGrid client:load />
+    </div>
+  </section>
+</Layout>
